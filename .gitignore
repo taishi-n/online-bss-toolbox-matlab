@@ -1,0 +1,38 @@
+# macOS
+.DS_Store
+
+# MATLAB autosave and editor backups
+*.asv
+*.autosave
+*.m~
+*.mlx~
+
+# MATLAB generated binaries and protected artifacts
+*.mex*
+*.p
+
+# MATLAB toolbox packaging outputs
+*.mltbx
+
+# MATLAB crash logs and temporary diagnostics
+matlab_crash_dump.*
+java.log.*
+hs_err_pid*
+
+# MATLAB Coder / generated code
+codegen/
+
+# Simulink and MATLAB project cache
+slprj/
+sccprj/
+sfprj/
+simulink_cache.xml
+*.slxc
+
+# Coverage and profiler outputs sometimes generated from MATLAB sessions
+coverage*.xml
+profile_results/
+
+# Common temporary output folders for local experiments
+output/
+tmp/

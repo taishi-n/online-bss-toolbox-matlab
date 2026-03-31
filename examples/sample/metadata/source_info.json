@@ -1,0 +1,64 @@
+[
+  {
+    "speaker": "rms",
+    "utterance_ids": [
+      "arctic_b0451",
+      "arctic_a0265",
+      "arctic_b0270",
+      "arctic_b0537",
+      "arctic_b0182",
+      "arctic_b0531",
+      "arctic_b0168"
+    ],
+    "source_index": 0,
+    "is_moving": true,
+    "velocity_mps": 0.2,
+    "motion_type": "arc",
+    "angular_velocity_rad_s": 0.13234976798666082,
+    "turn_direction": 1,
+    "move_start_sec": 10.0,
+    "move_end_sec": 17.91234897595092
+  },
+  {
+    "speaker": "awb",
+    "utterance_ids": [
+      "arctic_a0112",
+      "arctic_b0289",
+      "arctic_b0035",
+      "arctic_a0078",
+      "arctic_b0347",
+      "arctic_a0582",
+      "arctic_a0009",
+      "arctic_a0227"
+    ],
+    "source_index": 1,
+    "is_moving": false,
+    "velocity_mps": 0.0,
+    "motion_type": "static",
+    "angular_velocity_rad_s": 0.0,
+    "turn_direction": 0,
+    "move_start_sec": 10.0,
+    "move_end_sec": 10.0
+  },
+  {
+    "speaker": "bdl",
+    "utterance_ids": [
+      "arctic_b0275",
+      "arctic_a0397",
+      "arctic_a0582",
+      "arctic_b0527",
+      "arctic_a0127",
+      "arctic_a0212",
+      "arctic_b0272",
+      "arctic_a0484"
+    ],
+    "source_index": 2,
+    "is_moving": false,
+    "velocity_mps": 0.0,
+    "motion_type": "static",
+    "angular_velocity_rad_s": 0.0,
+    "turn_direction": 0,
+    "move_start_sec": 10.0,
+    "move_end_sec": 10.0
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "scene_id": "scene_0000",
+  "n_sources": 3,
+  "n_moving_sources": 1,
+  "octa_edge_m": 0.2,
+  "mic_center_xyz_m": [
+    5.047846749285817,
+    3.1744667844096757,
+    1.0204867619680973
+  ],
+  "randomize_mic_center": true,
+  "min_source_distance_from_array_center_m": 1.5,
+  "azimuth_step_deg": 120.0,
+  "moving_source_indices": [
+    0
+  ],
+  "start_azimuth_deg": [
+    0.0,
+    119.99999999999999,
+    239.99999999999997
+  ],
+  "end_azimuth_deg": [
+    59.99999999999999,
+    119.99999999999999,
+    239.99999999999997
+  ],
+  "source_velocity_mps": [
+    0.2,
+    0.0,
+    0.0
+  ],
+  "moving_speed_mps": 0.2,
+  "min_end_separation_m": 0.8,
+  "motion_type": "arc",
+  "angular_velocity_rad_s": [
+    0.13234976798666082,
+    0.0,
+    0.0
+  ],
+  "turn_direction": [
+    1,
+    0,
+    0
+  ],
+  "motion_time_sec": {
+    "total": 20.0,
+    "move_start": 10.0,
+    "move_end_per_source": [
+      17.91234897595092,
+      10.0,
+      10.0
+    ],
+    "move_end_max": 17.91234897595092
+  },
+  "dynamic": true
+}
