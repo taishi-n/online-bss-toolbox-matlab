@@ -63,7 +63,9 @@ help OnlineBSStool
 ```
 
 For toolbox packaging, create the final `.mltbx` project in MATLAB and point
-the toolbox root to this repository.
+the toolbox root to this repository. If you plan to publish the toolbox on
+MathWorks File Exchange while keeping the Apache 2.0 license, use the
+GitHub Releases integration route rather than direct file upload.
 
 ## Quick Start
 
@@ -208,6 +210,12 @@ Additional documentation is available under `docs/`:
 - `docs/fileExchangeDocumentation.md`
 - `docs/releaseNotes.md`
 
+Maintainer-facing packaging material is available under `packaging/`:
+
+- `packaging/README.md`
+- `packaging/fileExchangeListingTemplate.md`
+- `packaging/fileExchangeReleaseChecklist.md`
+
 ## Testing
 
 From MATLAB, run:
@@ -227,5 +235,5 @@ The initial test suite covers:
 
 ## License
 
-This repository currently includes the MIT License. Replace it if you need a
-different license policy before publishing to File Exchange.
+This repository is licensed under the Apache License, Version 2.0. See
+[`LICENSE`](LICENSE) for the full license text.
