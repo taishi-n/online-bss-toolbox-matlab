@@ -36,3 +36,4 @@ profile_results/
 # Common temporary output folders for local experiments
 output/
 tmp/
+dist/

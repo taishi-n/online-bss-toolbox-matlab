@@ -5,6 +5,7 @@ toolbox.
 
 ## Before Packaging
 
+- Confirm the repository name is `online-bss-toolbox-matlab`
 - Update `+OnlineBSStool/version.m`
 - Update `CHANGELOG.md`
 - Confirm `README.md` and `docs/fileExchangeDocumentation.md` reflect the
@@ -20,6 +21,7 @@ toolbox.
 - Set the toolbox version to match the intended release tag
 - Set the Getting Started guide to `examples/gettingStarted.m`
 - Reanalyze toolbox dependencies in the packaging UI
+- Or run `addpath(fullfile(pwd, "packaging")); buildToolboxRelease()`
 - Package the toolbox as `.mltbx`
 
 ## Validation
@@ -34,7 +36,9 @@ toolbox.
 
 - Create a Git tag that matches the toolbox version
 - Create a GitHub Release from that tag
+- Use a release title such as `Online BSS Toolbox for MATLAB vX.Y.Z`
 - Attach the generated `.mltbx` file to the release
+- Prefer the artifact name `OnlineBlindSourceSeparationToolbox.mltbx`
 - Use the summary and description from
   `packaging/fileExchangeListingTemplate.md`
 
