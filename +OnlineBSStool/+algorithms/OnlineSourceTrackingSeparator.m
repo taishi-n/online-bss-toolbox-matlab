@@ -2,6 +2,20 @@ classdef OnlineSourceTrackingSeparator < OnlineBSStool.algorithms.BaseSeparator
     %ONLINESOURCETRACKINGSEPARATOR Online source tracking with switchable strategies.
     %   This separator first performs standard online separation, then
     %   switches to a target-focused tracking update after TrackingStartFrame.
+    %
+    %   Reference
+    %       T. Taniguchi, N. Ono, A. Kawamura, and S. Sagayama,
+    %       "An auxiliary-function approach to online independent vector
+    %       analysis for real-time blind source separation,"
+    %       Proc. Hands-Free Speech Communication and Microphone Arrays,
+    %       pp. 107-111, May 2014.
+    %
+    %       T. Nakashima, R. Ikeshita, N. Ono, S. Araki, and T. Nakatani,
+    %       "Fast Online Source Steering Algorithm for Tracking Single
+    %       Moving Source Using Online Independent Vector Analysis,"
+    %       Proc. IEEE International Conference on Acoustics, Speech and
+    %       Signal Processing, Jun. 2023.
+    %       doi: 10.1109/ICASSP49357.2023.10094962
 
     properties
         ForgettingFactor (1, 1) double = 0.99

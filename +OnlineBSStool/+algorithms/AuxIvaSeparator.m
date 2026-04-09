@@ -3,6 +3,13 @@ classdef AuxIvaSeparator < OnlineBSStool.algorithms.BaseSeparator
     %   separator = OnlineBSStool.algorithms.AuxIvaSeparator(Name, Value, ...)
     %   constructs a minimal batch AuxIVA implementation for determined
     %   mixtures where the number of channels equals the number of sources.
+    %
+    %   Reference
+    %       N. Ono, "Stable and fast update rules for independent vector
+    %       analysis based on auxiliary function technique,"
+    %       Proc. IEEE Workshop on Applications of Signal Processing to
+    %       Audio and Acoustics, pp. 189-192, Oct. 2011.
+    %       doi: 10.1109/ASPAA.2011.6082320
 
     properties
         NumIterations (1, 1) double = 20

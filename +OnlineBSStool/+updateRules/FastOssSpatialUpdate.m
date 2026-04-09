@@ -2,6 +2,14 @@ classdef FastOssSpatialUpdate < OnlineBSStool.updateRules.SpatialUpdateBase
     %FASTOSSSPATIALUPDATE FastOSS1 tracking strategy with explicit Q updates.
     %   This strategy keeps the target-column transform Q and reconstructs
     %   the equivalent demixing matrix from the tracking-start demix.
+    %
+    %   Reference
+    %       T. Nakashima, R. Ikeshita, N. Ono, S. Araki, and T. Nakatani,
+    %       "Fast Online Source Steering Algorithm for Tracking Single
+    %       Moving Source Using Online Independent Vector Analysis,"
+    %       Proc. IEEE International Conference on Acoustics, Speech and
+    %       Signal Processing, Jun. 2023.
+    %       doi: 10.1109/ICASSP49357.2023.10094962
 
     properties (Access = private)
         DenominatorState double = double.empty(0, 0)

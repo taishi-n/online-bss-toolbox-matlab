@@ -1,6 +1,13 @@
 classdef IpSpatialUpdate < OnlineBSStool.updateRules.SpatialUpdateBase
     %IPSPATIALUPDATE Iterative projection update strategy for AuxIVA.
     %   This strategy implements one-row IP1 updates.
+    %
+    %   Reference
+    %       N. Ono, "Stable and fast update rules for independent vector
+    %       analysis based on auxiliary function technique,"
+    %       Proc. IEEE Workshop on Applications of Signal Processing to
+    %       Audio and Acoustics, pp. 189-192, Oct. 2011.
+    %       doi: 10.1109/ASPAA.2011.6082320
 
     methods
         function demixingMatrix = update(~, demixingMatrix, covarianceState, sourceIndex, epsilon)

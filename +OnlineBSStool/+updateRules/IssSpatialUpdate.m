@@ -2,6 +2,14 @@ classdef IssSpatialUpdate < OnlineBSStool.updateRules.SpatialUpdateBase
     %ISSSPATIALUPDATE Iterative source steering update strategy.
     %   This strategy implements ISS1 updates from full weighted covariance
     %   tensors. One target source index updates all demixing rows.
+    %
+    %   Reference
+    %       R. Scheibler, E. Bezzam, and I. Dokmanic,
+    %       "Pyroomacoustics: A Python Package for Audio Room Simulation
+    %       and Array Processing Algorithms,"
+    %       Proc. IEEE International Conference on Acoustics, Speech and
+    %       Signal Processing, pp. 351-355, Apr. 2018.
+    %       doi: 10.1109/ICASSP.2018.8461310
 
     properties (Access = private)
         DenominatorState double = double.empty(0, 0)

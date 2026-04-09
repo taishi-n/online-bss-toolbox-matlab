@@ -2,6 +2,14 @@ classdef OssSpatialUpdate < OnlineBSStool.updateRules.SpatialUpdateBase
     %OSSSPATIALUPDATE Online source steering update for one-source tracking.
     %   This strategy is intended for tracking-mode updates and maintains
     %   the recursive denominator state used by OSS1.
+    %
+    %   Reference
+    %       T. Nakashima, R. Ikeshita, N. Ono, S. Araki, and T. Nakatani,
+    %       "Fast Online Source Steering Algorithm for Tracking Single
+    %       Moving Source Using Online Independent Vector Analysis,"
+    %       Proc. IEEE International Conference on Acoustics, Speech and
+    %       Signal Processing, Jun. 2023.
+    %       doi: 10.1109/ICASSP49357.2023.10094962
 
     properties (Access = private)
         DenominatorState double = double.empty(0, 0)

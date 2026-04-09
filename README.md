@@ -17,6 +17,16 @@ and a thin functional API. The core data shape conventions are:
 The current implementation targets the determined case where the number of
 sources equals the number of channels.
 
+The toolbox is intended for the following workflow:
+
+1. Load or generate a multichannel mixture.
+2. Convert it to the time-frequency domain with the built-in STFT or let a
+   separator do it internally.
+3. Run an online or batch separator.
+4. Apply projection-back scaling and reconstruct time-domain signals.
+5. Evaluate the output with metrics such as SI-SDR and inspect the result
+   with example scripts.
+
 ## Features
 
 - Online AuxIVA separator with recursive covariance updates
@@ -32,6 +42,14 @@ sources equals the number of channels.
 - Projection back postprocessing
 - SI-SDR metric
 - `matlab.unittest`-based tests
+
+## Supported Workflows
+
+- High-level functional API for users who want one-line separation calls
+- Class-based API for users who want to reuse separator instances
+- Strategy injection for source model and spatial update rules
+- Online tracking mode for target-focused adaptation after an initial
+  separation phase
 
 ## Installation
 
@@ -67,6 +85,37 @@ mixture = [source1, source2] * [1.0, 0.35; 0.45, 1.0].';
     "SampleRate", sampleRate);
 ```
 
+The returned `info` structure contains runtime metadata such as:
+
+- selected algorithm
+- number of frames and frequency bins
+- convergence history
+- active source-model and spatial-update strategies
+
+## Typical Usage
+
+Use the functional API when you want a short script:
+
+```matlab
+[y, info] = OnlineBSStool.separateSources(mixture, "onlineAuxIva", ...
+    "NumSources", 2, ...
+    "WindowLength", 1024, ...
+    "HopLength", 256, ...
+    "FftLength", 1024);
+```
+
+Use the class API when you want to reuse configuration:
+
+```matlab
+separator = OnlineBSStool.algorithms.OnlineAuxIvaSeparator( ...
+    "NumSources", 2, ...
+    "WindowLength", 1024, ...
+    "HopLength", 256, ...
+    "FftLength", 1024);
+
+[y, info] = separator.separate(mixture);
+```
+
 You can also inject strategy objects directly:
 
 ```matlab
@@ -98,6 +147,30 @@ Target-focused tracking is available via:
 
 Tracking spatial updates currently support `"iss1"`, `"oss1"`, and `"fastoss1"`.
 
+## Public API Summary
+
+- `OnlineBSStool.runOnlineAuxIva`
+  - online AuxIVA with configurable source model and spatial update
+- `OnlineBSStool.runOnlineIssIva`
+  - online ISS-IVA convenience entry point
+- `OnlineBSStool.runOnlineSourceTracking`
+  - target-focused online tracking with configurable separation and tracking
+    updates
+- `OnlineBSStool.runAuxIva`
+  - batch AuxIVA baseline
+- `OnlineBSStool.separateSources`
+  - dispatcher for named algorithms
+
+## Data Format Conventions
+
+- time-domain mixture: `numSamples x numChannels`
+- time-frequency mixture: `numFrequencyBins x numFrames x numChannels`
+- time-domain separated signal: `numSamples x numSources`
+- time-frequency separated signal: `numFrequencyBins x numFrames x numSources`
+
+These conventions are used consistently across the public API, examples, and
+tests.
+
 ## Package Structure
 
 - `+OnlineBSStool/`: public API and package namespace
@@ -117,9 +190,23 @@ Run:
 run(fullfile("examples", "gettingStarted.m"))
 ```
 
+Additional examples:
+
+- `examples/runOnlineAuxIvaExample.m`
+- `examples/runSampleOnlineAuxIvaEvaluation.m`
+- `examples/run_oobss_online_auxiva_comparison.py`
+
 Live Script artifacts are not generated automatically in this environment.
 To create `gettingStarted.mlx` or `runOnlineAuxIvaExample.mlx`, open the
 corresponding `.m` file in MATLAB and save it as a Live Script.
+
+## Documentation
+
+Additional documentation is available under `docs/`:
+
+- `docs/apiOverview.md`
+- `docs/fileExchangeDocumentation.md`
+- `docs/releaseNotes.md`
 
 ## Testing
 
