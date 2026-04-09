@@ -1,9 +1,18 @@
-# Online Blind Source Separation Toolbox
+# Online BSS Toolbox for MATLAB
 
-`OnlineBSStool` is a MATLAB toolbox for research and experimentation with
-online blind source separation in the time-frequency domain. The initial
-implementation focuses on a working online AuxIVA pipeline with modular
-transforms, postprocessing, metrics, examples, and unit tests.
+`OnlineBSStool` is the MATLAB package namespace for Online BSS Toolbox for
+MATLAB. The toolbox targets research and experimentation with online blind
+source separation in the time-frequency domain. The initial implementation
+focuses on a working online AuxIVA pipeline with modular transforms,
+postprocessing, metrics, examples, and unit tests.
+
+## Naming
+
+- GitHub repository name: `online-bss-toolbox-matlab`
+- GitHub / README display name: `Online BSS Toolbox for MATLAB`
+- File Exchange title: `Online Blind Source Separation Toolbox`
+- MATLAB toolbox display name: `Online Blind Source Separation Toolbox`
+- MATLAB package namespace: `OnlineBSStool`
 
 ## Overview
 
@@ -213,6 +222,7 @@ Additional documentation is available under `docs/`:
 Maintainer-facing packaging material is available under `packaging/`:
 
 - `packaging/README.md`
+- `packaging/buildToolboxRelease.m`
 - `packaging/fileExchangeListingTemplate.md`
 - `packaging/fileExchangeReleaseChecklist.md`
 
@@ -237,3 +247,4 @@ The initial test suite covers:
 
 This repository is licensed under the Apache License, Version 2.0. See
 [`LICENSE`](LICENSE) for the full license text.
+# online-bss-toolbox-matlab
